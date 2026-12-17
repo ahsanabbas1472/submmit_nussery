@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUBMMIT NURSERY | Admin Dashboard</title>
+<a href="admin.html">Admin Dashboard</a>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: #f5f7f3;
+      color: #26372d;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 255px;
+      background: #173b2c;
+      color: white;
+      padding: 28px 18px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 23px;
+      font-weight: 700;
+      padding: 0 10px 30px;
+      line-height: 1.3;
+    }
+
+    .brand small {
+      display: block;
+      font-family: "DM Sans", sans-serif;
+      color: #b9cbbd;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    .nav-label {
+      color: #a9beae;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 12px 12px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: #d9e5dc;
+      text-decoration: none;
+      padding: 13px 14px;
+      border-radius: 9px;
+      margin-bottom: 5px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: #315b43;
+      color: white;
+    }
+
+    .nav-link i {
+      width: 18px;
+    }
+
+    .sidebar-bottom {
+      margin-top: 35px;
+      border-top: 1px solid #42614e;
+      padding-top: 18px;
+    }
+
+    .sidebar-bottom a {
+      color: #d9e5dc;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 32px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .topbar h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 29px;
+    }
+
+    .topbar p {
+      color: #78847b;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .profile-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      background: #dce9dd;
+      color: #24543a;
+      border-radius: 50%;
+    }
+
+    .welcome {
+      background: linear-gradient(110deg, #214b35, #47764e);
+      border-radius: 15px;
+      color: white;
+      padding: 26px;
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: #e0ebe1;
+      font-size: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 21px;
+      border-radius: 13px;
+      border: 1px solid #e8ede7;
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      color: #78847b;
+      font-size: 13px;
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: #eaf2e9;
+      color: #315d3d;
+      border-radius: 10px;
+    }
+
+    .stat-card h3 {
+      font-size: 25px;
+      margin-bottom: 5px;
+    }
+
+    .stat-card p {
+      font-size: 12px;
+      color: #8a948c;
+    }
+
+    .section-card {
+      background: white;
+      border: 1px solid #e8ede7;
+      border-radius: 13px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+    }
+
+    .section-heading p {
+      font-size: 12px;
+      color: #89938b;
+      margin-top: 5px;
+    }
+
+    .primary-btn {
+      border: none;
+      border-radius: 8px;
+      background: #28563a;
+      color: white;
+      padding: 11px 16px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .primary-btn:hover {
+      background: #193f2a;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      padding: 11px 13px;
+      border: 1px solid #dce4dc;
+      border-radius: 8px;
+      outline: none;
+      background: white;
+      color: #26372d;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid #edf0ec;
+      font-size: 13px;
+    }
+
+    th {
+      color: #7b877d;
+      font-weight: 600;
+      background: #fafbf9;
+    }
+
+    .product-cell {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 600;
+    }
+
+    .product-cell img {
+      width: 43px;
+      height: 43px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #edf2eb;
+    }
+
+    .stock-badge {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      background: #e7f3e8;
+      color: #28713c;
+    }
+
+    .stock-badge.low {
+      background: #fff0df;
+      color: #a35c12;
+    }
+
+    .action-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 6px;
+      font-size: 14px;
+    }
+
+    .edit-btn {
+      color: #356b9b;
+    }
+
+    .delete-btn {
+      color: #c44c4c;
+    }
+
+    .empty-message {
+      text-align: center;
+      color: #89938b;
+      padding: 25px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 0;
+      border-bottom: 1px solid #edf0ec;
+      font-size: 13px;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      background: #eaf2e9;
+      color: #315d3d;
+      border-radius: 50%;
+    }
+
+    .activity-item p {
+      color: #657268;
+      margin-top: 4px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: #14251dcc;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      z-index: 10;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-width: 480px;
+      padding: 25px;
+      border-radius: 14px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      font-family: "Playfair Display", serif;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #6e796f;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dce4dc;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #47764e;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .cancel-btn {
+      background: #edf0ec;
+      color: #405046;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: none;
+      background: #e6eee5;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1050px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 750px) {
+      .sidebar {
+        position: fixed;
+        left: -270px;
+        top: 0;
+        bottom: 0;
+        z-index: 20;
+        transition: left 0.25s;
+      }
+
+      .sidebar.open {
+        left: 0;
+      }
+
+      .main {
+        padding: 20px 15px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .topbar h1 {
+        font-size: 23px;
+      }
+
+      .admin-profile span {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 14px;
+      }
+
+      .stat-card h3 {
+        font-size: 20px;
+      }
+
+      .section-card {
+        padding: 15px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+      }
+
+      .section-heading h2 {
+        font-size: 18px;
+      }
+
+      .primary-btn {
+        padding: 10px;
+        font-size: 12px;
+      }
+
+      .toolbar {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        SUBMMIT NURSERY
+        <small>ADMINISTRATION</small>
+      </div>
+
+      <div class="nav-label">Main menu</div>
+
+      <a class="nav-link active" href="#overview">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+      </a>
+
+      <a class="nav-link" href="#products">
+        <i class="fa-solid fa-leaf"></i> Products
+      </a>
+
+      <a class="nav-link" href="#inventory">
+        <i class="fa-solid fa-boxes-stacked"></i> Inventory
+      </a>
+
+      <a class="nav-link" href="#activity">
+        <i class="fa-solid fa-clock-rotate-left"></i> Activity
+      </a>
+
+      <div class="sidebar-bottom">
+        <a href="index.html">
+          <i class="fa-solid fa-arrow-left"></i>
+          &nbsp; Back to Website
+        </a>
+      </div>
+    </aside>
+
+    <main class="main" id="overview">
+
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p>Welcome to your nursery management panel.</p>
+          </div>
+        </div>
+
+        <div class="admin-profile">
+          <div class="profile-icon">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <span>Administrator</span>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <h2>Welcome to SUBMMIT NURSERY</h2>
+        <p>Manage your plants, product prices, and stock from one place.</p>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-top">
+            Total Products
+            <span class="stat-icon"><i class="fa-solid fa-leaf"></i></span>
+          </div>
+          <h3 id="totalProducts">0</h3>
+          <p>Products in your catalog</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            Total Stock
+            <span class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></span>
+          </div>
+          <h3 id="totalStock">0</h3>
+          <p>Units available</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            Low Stock
+            <span class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+          </div>
+          <h3 id="lowStock">0</h3>
+          <p>Products with 5 or fewer units</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            Inventory Value
+            <span class="stat-icon"><i class="fa-solid fa-wallet"></i></span>
+          </div>
+          <h3 id="inventoryValue">QAR 0</h3>
+          <p>Price multiplied by stock</p>
+        </div>
+      </section>
+
+      <section class="section-card" id="products">
+        <div class="section-heading">
+          <div>
+            <h2>Plant Products</h2>
+            <p>Add and manage your nursery products.</p>
+          </div>
+
+          <button class="primary-btn" id="addProductBtn">
+            <i class="fa-solid fa-plus"></i> Add Product
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search products..."
+          >
+
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Indoor Plants">Indoor Plants</option>
+            <option value="Outdoor Plants">Outdoor Plants</option>
+            <option value="Flowering Plants">Flowering Plants</option>
+            <option value="Pots & Accessories">Pots & Accessories</option>
+          </select>
+        </div>
+
+        <div class="table-wrap" id="inventory">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-card" id="activity">
+        <div class="section-heading">
+          <div>
+            <h2>Recent Activity</h2>
+            <p>Latest changes made in your dashboard.</p>
+          </div>
+        </div>
+
+        <div id="activityList">
+          <p class="empty-message">No activity yet.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Product</h2>
+        <button class="close-btn" id="closeModal">&times;</button>
+      </div>
+
+      <form id="productForm">
+        <input type="hidden" id="productId">
+
+        <div class="form-group">
+          <label for="productName">Product Name</label>
+          <input type="text" id="productName" required placeholder="Example: Snake Plant">
+        </div>
+
+        <div class="form-group">
+          <label for="productCategory">Category</label>
+          <select id="productCategory" required>
+            <option value="Indoor Plants">Indoor Plants</option>
+            <option value="Outdoor Plants">Outdoor Plants</option>
+            <option value="Flowering Plants">Flowering Plants</option>
+            <option value="Pots & Accessories">Pots & Accessories</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="productPrice">Price (QAR)</label>
+          <input type="number" id="productPrice" min="0" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+          <label for="productStock">Available Stock</label>
+          <input type="number" id="productStock" min="0" step="1" required>
+        </div>
+
+        <div class="form-group">
+          <label for="productImage">Image URL (optional)</label>
+          <input type="url" id="productImage" placeholder="https://example.com/plant.jpg">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-btn" id="saveProductBtn">
+            Save Product
+          </button>
+
+          <button type="button" class="primary-btn cancel-btn" id="cancelModal">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
