@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landscaping | SUBMMIT NURSERY Doha Qatar</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: #26352b;
+    overflow-x: hidden;
+}
+
+.heading {
+    font-family: 'Playfair Display', serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* PRELOADER */
+
+#preloader {
+    position: fixed;
+    inset: 0;
+    background: #123b29;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .7s ease, visibility .7s ease;
+}
+
+#preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-leaf {
+    font-size: 55px;
+    display: block;
+    animation: leafSpin 2s infinite ease-in-out;
+}
+
+@keyframes leafSpin {
+    0%,100% { transform: rotate(-20deg) scale(.9); }
+    50% { transform: rotate(20deg) scale(1.15); }
+}
+
+/* HERO */
+
+.hero {
+    background:
+    linear-gradient(90deg, rgba(10,35,22,.88), rgba(10,35,22,.22)),
+    url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+}
+
+.hero-content {
+    animation: heroEntrance 1.2s ease both;
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FLOATING CIRCLE */
+
+.floating {
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+/* SCROLL REVEAL */
+
+.reveal,
+.reveal-left,
+.reveal-right {
+    opacity: 0;
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal {
+    transform: translateY(45px);
+}
+
+.reveal-left {
+    transform: translateX(-60px);
+}
+
+.reveal-right {
+    transform: translateX(60px);
+}
+
+.reveal.show,
+.reveal-left.show,
+.reveal-right.show {
+    opacity: 1;
+    transform: translate(0,0);
+}
+
+/* CARDS */
+
+.service-card {
+    overflow: hidden;
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 45px rgba(20,60,35,.15);
+}
+
+.service-card img {
+    transition: transform .7s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.09);
+}
+
+/* GALLERY */
+
+.gallery-img {
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.gallery-img img {
+    transition: transform .7s ease;
+}
+
+.gallery-img:hover img {
+    transform: scale(1.08);
+}
+
+/* BUTTONS */
+
+.animated-btn {
+    transition: all .35s ease;
+}
+
+.animated-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(30,100,50,.2);
+}
+
+.animated-btn span {
+    display: inline-block;
+    transition: transform .3s ease;
+}
+
+.animated-btn:hover span {
+    transform: translateX(7px);
+}
+
+/* COUNTERS */
+
+.counter {
+    font-size: 42px;
+    font-weight: 700;
+    color: #a7d7a9;
+}
+
+/* NAVBAR */
+
+nav {
+    transition: box-shadow .3s ease;
+}
+
+nav.scrolled {
+    box-shadow: 0 5px 25px rgba(0,0,0,.12);
+}
+
+/* MOBILE MENU */
+
+#mobileMenu.menu-open {
+    animation: menuOpen .3s ease;
+}
+
+@keyframes menuOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal, .reveal-left, .reveal-right {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media(max-width:768px) {
+    .hero {
+        background-attachment: scroll;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+
+<div id="preloader">
+    <div class="text-center text-white">
+        <span class="loader-leaf">🌿</span>
+        <h2 class="text-2xl font-bold mt-4">SUBMMIT NURSERY</h2>
+        <p class="text-green-300 mt-2">Growing Beautiful Spaces...</p>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+
+<nav class="bg-white sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+<a href="index.html" class="text-2xl font-bold text-green-800">
+SUBMMIT <span class="text-green-500">NURSERY.</span>
+</a>
+
+<div class="hidden md:flex gap-7 items-center text-sm font-semibold">
+<a href="index.html" class="hover:text-green-700">Home</a>
+<a href="products.html" class="hover:text-green-700">Products</a>
+<a href="landscaping.html" class="text-green-700">Landscaping</a>
+<a href="indoor-plants.html" class="hover:text-green-700">Indoor Plants</a>
+<a href="hospitality.html" class="hover:text-green-700">Hospitality</a>
+<a href="about.html" class="hover:text-green-700">About</a>
+<a href="#contact" class="bg-green-800 text-white px-5 py-3 rounded-full animated-btn">Get a Quote</a>
+</div>
+
+<button id="menuBtn" class="md:hidden text-2xl text-green-800" aria-label="Open menu" aria-expanded="false">☰</button>
+
+</div>
+
+<div id="mobileMenu" class="hidden md:hidden px-6 pb-5 space-y-4 font-semibold bg-white">
+<a class="block" href="index.html">Home</a>
+<a class="block" href="products.html">Products</a>
+<a class="block text-green-700" href="landscaping.html">Landscaping</a>
+<a class="block" href="indoor.html">Indoor Plants</a>
+<a class="block" href="hospitality.html">Hospitality</a>
+<a class="block" href="about.html">About</a>
+<a class="block" href="contact.html">Contact Us</a>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero min-h-[620px] flex items-center">
+
+<div class="max-w-7xl mx-auto px-6 w-full py-24">
+
+<div class="hero-content max-w-2xl text-white">
+
+<p class="uppercase tracking-[5px] text-green-300 text-sm mb-6">
+SUBMMIT NURSERY · DOHA QATAR
+</p>
+
+<h1 class="heading text-5xl md:text-7xl leading-tight mb-7">
+Transform Your Outdoor Space Into
+<span class="text-green-300">Paradise.</span>
+</h1>
+
+<p class="text-gray-200 text-lg leading-8 mb-9">
+We create beautiful, sustainable and luxurious landscapes
+that bring nature and modern living together.
+</p>
+
+<div class="flex flex-wrap gap-4">
+
+<a href="#services" class="animated-btn bg-green-600 hover:bg-green-500 px-8 py-4 rounded-full font-semibold">
+Explore Services <span>→</span>
+</a>
+
+<a href="#contact" class="animated-btn border border-white px-8 py-4 rounded-full hover:bg-white hover:text-green-900">
+Contact Us
+</a>
+
+</div>
+</div>
+</div>
+
+<div class="absolute right-10 bottom-12 text-6xl floating hidden md:block">🌿</div>
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="py-24 px-6">
+
+<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+
+<div class="reveal-left">
+
+<p class="text-green-700 font-bold tracking-widest text-sm mb-4">
+LANDSCAPING EXCELLENCE
+</p>
+
+<h2 class="heading text-4xl md:text-5xl leading-tight mb-7">
+Nature Meets Modern Design.
+</h2>
+
+<p class="text-gray-600 leading-8 mb-5">
+At SUBMMIT NURSERY, we believe every outdoor space
+has the potential to become something extraordinary.
+Our landscaping solutions combine creativity,
+quality plants and thoughtful design.
+</p>
+
+<p class="text-gray-600 leading-8 mb-8">
+From private villas to commercial properties,
+we help create green spaces that are beautiful,
+functional and suited to Qatar's environment.
+</p>
+
+<a href="#contact" class="animated-btn inline-block bg-green-800 text-white px-7 py-4 rounded-full">
+Let's Design Your Garden <span>→</span>
+</a>
+
+</div>
+
+<div class="reveal-right">
+<div class="gallery-img">
+<img
+src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+class="w-full h-[470px] object-cover"
+alt="Modern luxury landscaped villa">
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- COUNTERS -->
+
+<section class="bg-[#123b29] py-16 px-6">
+
+<div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+
+<div class="reveal">
+<h2 class="counter" data-target="100">0</h2>
+<p class="text-green-100 mt-2">Garden Ideas</p>
+</div>
+
+<div class="reveal">
+<h2 class="counter" data-target="50">0</h2>
+<p class="text-green-100 mt-2">Plant Varieties</p>
+</div>
+
+<div class="reveal">
+<h2 class="counter" data-target="4">0</h2>
+<p class="text-green-100 mt-2">Service Categories</p>
+</div>
+
+<div class="reveal">
+<h2 class="counter" data-target="100">0</h2>
+<p class="text-green-100 mt-2">Design Possibilities</p>
+</div>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services" class="bg-[#f5f8f3] py-24 px-6">
+
+<div class="max-w-7xl mx-auto">
+
+<div class="text-center mb-16 reveal">
+
+<p class="text-green-700 tracking-widest font-bold text-sm mb-4">
+WHAT WE OFFER
+</p>
+
+<h2 class="heading text-4xl md:text-5xl mb-5">
+Our Landscaping Services
+</h2>
+
+<p class="text-gray-500 max-w-xl mx-auto">
+Complete outdoor solutions designed to make
+your property more beautiful and welcoming.
+</p>
+
+</div>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+<div class="service-card reveal bg-white rounded-2xl shadow-sm">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=85"
+class="w-full h-64 object-cover" alt="Villa garden landscaping">
+<div class="p-7">
+<h3 class="heading text-2xl mb-3">Villa Landscaping</h3>
+<p class="text-gray-500 leading-7">Beautiful outdoor gardens, green lawns and elegant landscaping for private villas.</p>
+</div>
+</div>
+
+<div class="service-card reveal bg-white rounded-2xl shadow-sm">
+<img src="https://images.unsplash.com/photo-1558521958-0a228e77c415?auto=format&fit=crop&w=800&q=85"
+class="w-full h-64 object-cover" alt="Garden design">
+<div class="p-7">
+<h3 class="heading text-2xl mb-3">Garden Design</h3>
+<p class="text-gray-500 leading-7">Creative garden layouts with beautiful plants, flowers and natural elements.</p>
+</div>
+</div>
+
+<div class="service-card reveal bg-white rounded-2xl shadow-sm">
+<img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=85"
+class="w-full h-64 object-cover" alt="Garden plants">
+<div class="p-7">
+<h3 class="heading text-2xl mb-3">Plant Installation</h3>
+<p class="text-gray-500 leading-7">Carefully selected trees, shrubs, flowers and plants for every outdoor space.</p>
+</div>
+</div>
+
+<div class="service-card reveal bg-white rounded-2xl shadow-sm">
+<img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=800&q=85"
+class="w-full h-64 object-cover" alt="Green lawn">
+<div class="p-7">
+<h3 class="heading text-2xl mb-3">Lawn Installation</h3>
+<p class="text-gray-500 leading-7">Fresh green lawns and attractive outdoor ground coverings for your property.</p>
+</div>
+</div>
+
+<div class="service-card reveal bg-white rounded-2xl shadow-sm">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85"
+class="w-full h-64 object-cover" alt="Outdoor living">
+<div class="p-7">
+<h3 class="heading text-2xl mb-3">Outdoor Living</h3>
+<p class="text-gray-500 leading-7">Stylish outdoor spaces for relaxation, entertainment and comfortable living.</p>
+</div>
+</div>
+
+<div class="service-card reveal bg-white rounded-2xl shadow-sm">
+<img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=85"
+class="w-full h-64 object-cover" alt="Garden maintenance">
+<div class="p-7">
+<h3 class="heading text-2xl mb-3">Garden Maintenance</h3>
+<p class="text-gray-500 leading-7">Keep your outdoor spaces fresh, healthy and beautiful throughout the year.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="py-24 px-6">
+
+<div class="max-w-7xl mx-auto">
+
+<div class="flex flex-wrap justify-between items-end gap-5 mb-12 reveal">
+
+<div>
+<p class="text-green-700 tracking-widest font-bold text-sm mb-4">
+OUR INSPIRATION
+</p>
+
+<h2 class="heading text-4xl md:text-5xl">
+Beautiful Outdoor Spaces
+</h2>
+</div>
+
+<p class="text-gray-500 max-w-sm">
+Explore landscaping styles and ideas for
+your next outdoor transformation.
+</p>
+
+</div>
+
+<div class="grid md:grid-cols-3 gap-5">
+
+<div class="gallery-img reveal">
+<img class="w-full h-80 object-cover"
+src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=85"
+alt="Luxury villa garden">
+</div>
+
+<div class="gallery-img reveal">
+<img class="w-full h-80 object-cover"
+src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=85"
+alt="Modern outdoor landscaping">
+</div>
+
+<div class="gallery-img reveal">
+<img class="w-full h-80 object-cover"
+src="https://images.unsplash.com/photo-1584738766473-61c083514bf4?auto=format&fit=crop&w=800&q=85"
+alt="Garden landscape design">
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="bg-[#123b29] text-white py-24 px-6">
+
+<div class="max-w-7xl mx-auto text-center">
+
+<p class="text-green-300 tracking-widest font-bold text-sm mb-4 reveal">
+HOW WE WORK
+</p>
+
+<h2 class="heading text-4xl md:text-5xl mb-16 reveal">
+Your Dream Garden In 4 Steps
+</h2>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+<div class="reveal">
+<div class="text-5xl text-green-300 heading mb-5 floating">01</div>
+<h3 class="text-xl font-bold mb-3">Consultation</h3>
+<p class="text-green-100 leading-7">We understand your needs and ideas.</p>
+</div>
+
+<div class="reveal">
+<div class="text-5xl text-green-300 heading mb-5 floating">02</div>
+<h3 class="text-xl font-bold mb-3">Planning</h3>
+<p class="text-green-100 leading-7">We prepare a design for your outdoor space.</p>
+</div>
+
+<div class="reveal">
+<div class="text-5xl text-green-300 heading mb-5 floating">03</div>
+<h3 class="text-xl font-bold mb-3">Installation</h3>
+<p class="text-green-100 leading-7">We bring the garden design to life.</p>
+</div>
+
+<div class="reveal">
+<div class="text-5xl text-green-300 heading mb-5 floating">04</div>
+<h3 class="text-xl font-bold mb-3">Maintenance</h3>
+<p class="text-green-100 leading-7">We help keep your garden looking beautiful.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="py-24 px-6 bg-[#f5f8f3]">
+
+<div class="max-w-5xl mx-auto text-center reveal">
+
+<p class="text-green-700 tracking-widest font-bold text-sm mb-5">
+LET'S CREATE SOMETHING BEAUTIFUL
+</p>
+
+<h2 class="heading text-4xl md:text-6xl mb-7">
+Ready To Transform Your Outdoor Space?
+</h2>
+
+<p class="text-gray-500 max-w-xl mx-auto leading-8 mb-9">
+Let's discuss your landscaping ideas and create
+a beautiful outdoor environment together.
+</p>
+
+<a href="https://wa.me/974XXXXXXXX"
+target="_blank"
+rel="noopener noreferrer"
+class="animated-btn inline-block bg-green-800 text-white px-9 py-4 rounded-full font-semibold">
+Contact Us on WhatsApp <span>→</span>
+</a>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="bg-[#102d20] text-white py-10 px-6">
+
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-5 items-center">
+
+<div>
+<h2 class="text-2xl font-bold">SUBMMIT NURSERY.</h2>
+<p class="text-green-200 text-sm mt-2">
+Growing Beautiful Spaces in Doha, Qatar.
+</p>
+</div>
+
+<p class="text-green-200 text-sm">
+© 2026 SUBMMIT NURSERY. All Rights Reserved.
+</p>
+
+<a href="index.html" class="text-green-300 hover:text-white">
+Back to Home ↑
+</a>
+
+</div>
+</footer>
+
+<!-- JAVASCRIPT ANIMATIONS -->
+
+<script>
+
+// PRELOADER
+
+window.addEventListener("load", () => {
+    document.getElementById("preloader").classList.add("hide");
+});
+
+
+// SCROLL REVEAL
+
+const revealElements = document.querySelectorAll(
+    ".reveal, .reveal-left, .reveal-right"
+);
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, { threshold: 0.12 });
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+// COUNTER ANIMATION
+
+const counters = document.querySelectorAll(".counter");
+
+const counterObserver = new IntersectionObserver((entries, observer) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            const counter = entry.target;
+            const target = Number(counter.dataset.target);
+            const duration = 1600;
+            const start = performance.now();
+
+            function updateCounter(now) {
+
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+
+                counter.textContent =
+                    Math.floor(target * eased) + "+";
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.textContent = target + "+";
+                }
+            }
+
+            requestAnimationFrame(updateCounter);
+            observer.unobserve(counter);
+        }
+
+    });
+
+}, { threshold: 0.5 });
+
+counters.forEach(counter => {
+    counterObserver.observe(counter);
+});
+
+
+// NAVBAR SCROLL
+
+const navbar = document.querySelector("nav");
+
+window.addEventListener("scroll", () => {
+
+    navbar.classList.toggle("scrolled", window.scrollY > 30);
+
+});
+
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.addEventListener("click", () => {
+
+    const opening = mobileMenu.classList.contains("hidden");
+
+    mobileMenu.classList.toggle("hidden");
+    mobileMenu.classList.toggle("menu-open", opening);
+
+    menuBtn.textContent = opening ? "✕" : "☰";
+
+    menuBtn.setAttribute("aria-expanded", String(opening));
+
+});
+
+mobileMenu.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        mobileMenu.classList.add("hidden");
+        mobileMenu.classList.remove("menu-open");
+
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indoor Plants | Submit Nursery Doha</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #173d2b;
+    --green-light: #416b4b;
+    --cream: #f7f6ef;
+    --white: #ffffff;
+    --gold: #c5a46d;
+    --text: #27382d;
+    --muted: #777e75;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.container {
+    width: min(1180px, 90%);
+    margin: auto;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.2;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.eyebrow {
+    color: var(--green-light);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 13px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    color: var(--green);
+    margin-bottom: 14px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* NAVIGATION */
+
+.navbar {
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 20px #0000000a;
+}
+
+.nav-inner {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo span { color: var(--gold); }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--green-light); }
+
+.nav-contact {
+    background: var(--green);
+    color: white !important;
+    padding: 12px 20px;
+    border-radius: 4px;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 28px;
+    color: var(--green);
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(10,35,22,.88), rgba(10,35,22,.28)),
+    url('https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.hero-content {
+    max-width: 700px;
+    padding: 110px 0;
+    animation: heroEnter 1s ease both;
+}
+
+.hero .eyebrow { color: #e5c58e; }
+
+.hero h1 {
+    font-size: clamp(43px, 6vw, 76px);
+    margin-bottom: 22px;
+}
+
+.hero p {
+    color: #eeeeea;
+    font-size: 17px;
+    max-width: 560px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 4px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--green);
+}
+
+.btn-gold:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* INTRO */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.intro-image {
+    height: 490px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.intro-image img {
+    height: 100%;
+    transition: .7s;
+}
+
+.intro-image:hover img { transform: scale(1.05); }
+
+.intro-content h2 {
+    color: var(--green);
+    font-size: clamp(32px, 4vw, 45px);
+    margin-bottom: 20px;
+}
+
+.intro-content p {
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+/* PLANT COLLECTION */
+
+.plant-section { background: #eeeee5; }
+
+.plant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.plant-card {
+    background: white;
+    border-radius: 7px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.plant-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px #173d2b18;
+}
+
+.plant-image {
+    height: 270px;
+    overflow: hidden;
+    position: relative;
+}
+
+.plant-image img {
+    height: 100%;
+    transition: .6s;
+}
+
+.plant-card:hover .plant-image img { transform: scale(1.08); }
+
+.plant-info { padding: 23px; }
+
+.plant-info h3 {
+    font-size: 23px;
+    color: var(--green);
+    margin-bottom: 9px;
+}
+
+.plant-info p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* SPACES */
+
+.spaces-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.space-card {
+    min-height: 270px;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    color: white;
+}
+
+.space-card img {
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    transition: .6s;
+}
+
+.space-card:hover img { transform: scale(1.08); }
+
+.space-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.75));
+}
+
+.space-card h3 {
+    position: absolute;
+    bottom: 23px;
+    left: 20px;
+    z-index: 2;
+    font-size: 23px;
+}
+
+/* BENEFITS */
+
+.benefits {
+    background: var(--green);
+    color: white;
+}
+
+.benefits .section-heading h2 { color: white; }
+.benefits .section-heading p { color: #d0d9d0; }
+.benefits .eyebrow { color: #e2c18b; }
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.benefit-card {
+    padding: 30px;
+    border: 1px solid #ffffff30;
+    border-radius: 6px;
+    transition: .3s;
+}
+
+.benefit-card:hover {
+    background: #ffffff12;
+    transform: translateY(-6px);
+}
+
+.benefit-icon {
+    font-size: 32px;
+    margin-bottom: 17px;
+}
+
+.benefit-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.benefit-card p {
+    color: #d1d9d1;
+    font-size: 14px;
+}
+
+/* CARE */
+
+.care-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.care-card {
+    padding: 28px;
+    background: white;
+    border-radius: 6px;
+    border-bottom: 3px solid var(--gold);
+}
+
+.care-card h3 {
+    color: var(--green);
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.care-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-rows: 220px 220px;
+    gap: 15px;
+}
+
+.gallery-grid img {
+    height: 100%;
+    border-radius: 6px;
+    transition: .4s;
+}
+
+.gallery-grid img:hover { transform: scale(1.02); }
+
+.gallery-grid img:first-child {
+    grid-row: span 2;
+}
+
+/* CTA */
+
+.cta {
+    background:
+    linear-gradient(#173d2be8, #173d2be8),
+    url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1600&q=85') center/cover;
+    text-align: center;
+    color: white;
+    padding: 85px 20px;
+}
+
+.cta h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #e3e8e2;
+    margin-bottom: 28px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #10291d;
+    color: white;
+    padding: 55px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-about p {
+    color: #c4cec5;
+    max-width: 390px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+footer h3 {
+    margin-bottom: 16px;
+    font-size: 20px;
+}
+
+footer ul { list-style: none; }
+
+footer li { margin-bottom: 9px; }
+
+footer li a,
+.footer-contact p {
+    color: #c4cec5;
+    font-size: 14px;
+    transition: .3s;
+}
+
+footer li a:hover { color: var(--gold); }
+
+.copyright {
+    border-top: 1px solid #ffffff25;
+    padding-top: 20px;
+    text-align: center;
+    color: #aeb9af;
+    font-size: 13px;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 57px;
+    height: 57px;
+    background: #25d366;
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 27px;
+    z-index: 90;
+    box-shadow: 0 5px 20px #0003;
+    transition: .3s;
+}
+
+.whatsapp:hover { transform: scale(1.1); }
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes heroEnter {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: 0 10px 20px #0001;
+    }
+
+    .nav-links.open { display: flex; }
+
+    .menu-toggle { display: block; }
+
+    .intro-grid { gap: 35px; }
+
+    .plant-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .spaces-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .section { padding: 65px 0; }
+
+    .hero { min-height: 540px; }
+
+    .hero-content { padding: 85px 0; }
+
+    .intro-grid,
+    .plant-grid,
+    .benefit-grid,
+    .care-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-image { height: 340px; }
+
+    .spaces-grid { grid-template-columns: 1fr 1fr; }
+
+    .space-card { min-height: 210px; }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 180px 180px;
+    }
+
+    .gallery-grid img:first-child {
+        grid-row: auto;
+    }
+
+    .nav-inner { min-height: 70px; }
+
+    .nav-links { top: 70px; }
+
+    .footer-grid { gap: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="index.html" class="logo">SUBMMIT <span>NURSERY</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="landscaping.html">Landscaping</a>
+            <a href="indoor.html" class="active">Indoor Plants</a>
+            <a href="hospitality.html">Hospitality</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" class="nav-contact">Contact Us</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <span class="eyebrow">Bring Nature Indoors</span>
+            <h1>Beautiful Indoor Plants for Every Space</h1>
+            <p>
+                Transform your interiors with carefully selected indoor plants,
+                elegant arrangements and premium greenery from Submit Nursery Doha.
+            </p>
+            <a href="#collection" class="btn btn-gold">Explore Our Plants</a>
+        </div>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="section">
+    <div class="container intro-grid reveal">
+        <div class="intro-image">
+            <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=85" alt="Beautiful indoor plant interior">
+        </div>
+
+        <div class="intro-content">
+            <span class="eyebrow">Our Indoor Plant Collection</span>
+            <h2>Make Your Interior Feel More Natural</h2>
+            <p>
+                Bring a refreshing touch of nature into your home, workplace
+                or commercial environment with our indoor plant collection.
+            </p>
+            <p>
+                From elegant statement plants to compact desk arrangements,
+                we offer greenery to complement different interior styles.
+            </p>
+            <a href="#collection" class="btn btn-gold">Discover More</a>
+        </div>
+    </div>
+</section>
+
+<!-- PLANT COLLECTION -->
+<section class="section plant-section" id="collection">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Explore Our Green Collection</span>
+            <h2>Popular Indoor Plants</h2>
+            <p>Discover attractive plant varieties for different interiors and spaces.</p>
+        </div>
+
+        <div class="plant-grid">
+
+            <article class="plant-card reveal">
+                <div class="plant-image">
+                    <img src="https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?auto=format&fit=crop&w=800&q=85" alt="Monstera indoor plant">
+                </div>
+                <div class="plant-info">
+                    <h3>Monstera</h3>
+                    <p>A striking foliage plant with distinctive leaves, ideal for modern interiors.</p>
+                </div>
+            </article>
+
+            <article class="plant-card reveal">
+                <div class="plant-image">
+                    <img src="https://images.unsplash.com/photo-1593482892290-f54927ae2b8b?auto=format&fit=crop&w=800&q=85" alt="Snake plant">
+                </div>
+                <div class="plant-info">
+                    <h3>Snake Plant</h3>
+                    <p>An elegant upright plant that suits offices, bedrooms and living spaces.</p>
+                </div>
+            </article>
+
+            <article class="plant-card reveal">
+                <div class="plant-image">
+                    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=85" alt="Green indoor foliage">
+                </div>
+                <div class="plant-info">
+                    <h3>Peace Lily</h3>
+                    <p>A graceful flowering plant that adds a calm and sophisticated touch.</p>
+                </div>
+            </article>
+
+            <article class="plant-card reveal">
+                <div class="plant-image">
+                    <img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=800&q=85" alt="Indoor palm plant">
+                </div>
+                <div class="plant-info">
+                    <h3>Indoor Palm</h3>
+                    <p>A tropical-inspired choice for spacious interiors and decorative corners.</p>
+                </div>
+            </article>
+
+            <article class="plant-card reveal">
+                <div class="plant-image">
+                    <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=800&q=85" alt="Potted indoor plant">
+                </div>
+                <div class="plant-info">
+                    <h3>Rubber Plant</h3>
+                    <p>Rich, glossy foliage that makes a beautiful interior statement.</p>
+                </div>
+            </article>
+
+            <article class="plant-card reveal">
+                <div class="plant-image">
+                    <img src="https://images.unsplash.com/photo-1459156212016-c812468e2115?auto=format&fit=crop&w=800&q=85" alt="Decorative indoor greenery">
+                </div>
+                <div class="plant-info">
+                    <h3>Decorative Greenery</h3>
+                    <p>Versatile greenery for shelves, tables and carefully styled interiors.</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- PLANTS FOR EVERY SPACE -->
+<section class="section">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Greenery For Every Environment</span>
+            <h2>Plants for Every Space</h2>
+            <p>Thoughtfully selected indoor greenery for residential and commercial environments.</p>
+        </div>
+
+        <div class="spaces-grid">
+            <div class="space-card reveal">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=85" alt="Home interior with plants">
+                <h3>Homes</h3>
+            </div>
+
+            <div class="space-card reveal">
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=85" alt="Office interior">
+                <h3>Offices</h3>
+            </div>
+
+            <div class="space-card reveal">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=85" alt="Restaurant interior">
+                <h3>Restaurants</h3>
+            </div>
+
+            <div class="space-card reveal">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=85" alt="Hotel interior">
+                <h3>Hotels</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section benefits">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">The Submit Nursery Difference</span>
+            <h2>Why Choose Our Indoor Plants?</h2>
+            <p>We focus on attractive selections and practical solutions for your interior spaces.</p>
+        </div>
+
+        <div class="benefit-grid">
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">🌿</div>
+                <h3>Carefully Selected Plants</h3>
+                <p>Explore plant varieties selected for different interior environments.</p>
+            </div>
+
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">🪴</div>
+                <h3>Elegant Arrangements</h3>
+                <p>Discover decorative pots and plant combinations to complement your space.</p>
+            </div>
+
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">🤝</div>
+                <h3>Helpful Guidance</h3>
+                <p>Get guidance on plant selection, placement and everyday care.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PLANT CARE -->
+<section class="section">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Simple Plant Care</span>
+            <h2>Keep Your Plants Looking Beautiful</h2>
+            <p>Good plant care starts with understanding the needs of each variety.</p>
+        </div>
+
+        <div class="care-grid">
+            <div class="care-card reveal">
+                <h3>☀️ Light</h3>
+                <p>Choose a suitable location based on each plant's natural light requirements.</p>
+            </div>
+
+            <div class="care-card reveal">
+                <h3>💧 Watering</h3>
+                <p>Check the soil and plant variety before watering. Avoid keeping roots constantly wet.</p>
+            </div>
+
+            <div class="care-card reveal">
+                <h3>🌱 Maintenance</h3>
+                <p>Remove dry leaves and check plants regularly to keep them in good condition.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section plant-section">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Indoor Green Inspiration</span>
+            <h2>Explore Beautiful Plant Styles</h2>
+            <p>Get inspired by different ways to bring greenery into your interior.</p>
+        </div>
+
+        <div class="gallery-grid reveal">
+            <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=900&q=85" alt="Indoor plant display">
+            <img src="https://images.unsplash.com/photo-1483794344563-d27a8d18014e?auto=format&fit=crop&w=700&q=85" alt="Potted indoor plants">
+            <img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=700&q=85" alt="Decorative indoor greenery">
+            <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=700&q=85" alt="Green houseplant">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=85" alt="Indoor plant collection">
+        </div>
+        <p style="text-align:center;color:#777e75;font-size:12px;margin-top:14px;">
+            Illustrative plant inspiration gallery.
+        </p>
+    </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="cta" id="contact">
+    <div class="container reveal">
+        <span class="eyebrow" style="color:#e5c58e;">Let's Bring Nature Inside</span>
+        <h2>Find the Perfect Plants for Your Space</h2>
+        <p>Contact Submit Nursery Doha to discuss your indoor plant requirements.</p>
+        <a href="https://wa.me/974XXXXXXXX" target="_blank" rel="noopener" class="btn btn-gold">
+            Contact Us on WhatsApp
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <a href="index.html" class="logo" style="color:white;">
+                    SUBMMIT <span>NURSERY</span>
+                </a>
+                <p>
+                    Bringing beautiful greenery, creative landscaping and
+                    indoor plant solutions to homes and businesses in Doha, Qatar.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="landscaping.html">Landscaping</a></li>
+                    <li><a href="indoor-plants.html">Indoor Plants</a></li>
+                    <li><a href="hospitality.html">Hospitality</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p>Doha, Qatar</p>
+                <p>Email: info@yourdomain.com</p>
+                <p>WhatsApp: +974 XXXXXXXX</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Submit Nursery Doha. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/974XXXXXXXX"
+   target="_blank" rel="noopener" aria-label="Contact on WhatsApp">✆</a>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    });
+});
+
+// Scroll reveal animation
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
+});
+</script>
+
+</body>
+</html>

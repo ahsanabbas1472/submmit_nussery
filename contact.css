@@ -1,0 +1,515 @@
+
+:root {
+    --green: #173d2b;
+    --green-light: #416b4b;
+    --cream: #f7f6ef;
+    --white: #ffffff;
+    --gold: #c5a46d;
+    --text: #555f56;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--green);
+    background: var(--white);
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 20px rgba(0,0,0,.05);
+}
+
+.logo {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo i {
+    color: var(--gold);
+}
+
+.logo span {
+    color: var(--green-light);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--green);
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 490px;
+    background:
+    linear-gradient(90deg, rgba(13,42,27,.88), rgba(13,42,27,.3)),
+    url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1800&q=85');
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+}
+
+.hero-content {
+    max-width: 650px;
+    color: white;
+    animation: fadeUp 1s ease;
+}
+
+.eyebrow,
+.section-heading span,
+.location-text span {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.hero h1 em {
+    color: #d4bc8c;
+}
+
+.hero p {
+    color: #eeeeee;
+    line-height: 1.8;
+    font-size: 15px;
+    max-width: 520px;
+}
+
+.hero-btn,
+.map-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 27px;
+    background: var(--gold);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.hero-btn:hover,
+.map-btn:hover {
+    background: white;
+    color: var(--green);
+    transform: translateY(-3px);
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+    padding: 100px 9%;
+    background: var(--cream);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-heading h2,
+.location-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.4fr;
+    gap: 55px;
+    align-items: start;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 23px;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.03);
+    transition: .3s;
+}
+
+.info-card:hover {
+    transform: translateX(6px);
+}
+
+.info-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+    color: var(--green-light);
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.info-card h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.info-card p {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.whatsapp-btn {
+    padding: 17px;
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.whatsapp-btn:hover {
+    background: var(--green-light);
+}
+
+/* CONTACT FORM */
+
+.contact-form-box {
+    background: white;
+    padding: 45px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.05);
+    border-radius: 5px;
+}
+
+.contact-form-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.contact-form-box > p {
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e5e8df;
+    background: #fcfcfa;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    border-radius: 3px;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--green-light);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 17px;
+    background: var(--green);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: var(--green-light);
+}
+
+.form-status {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* LOCATION */
+
+.location-section {
+    padding: 90px 9%;
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.location-text p {
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 350px;
+}
+
+.map-box {
+    height: 350px;
+    overflow: hidden;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.1);
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 55px 20px 25px;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer-logo i {
+    color: var(--gold);
+}
+
+.footer-content > p {
+    color: #d0d9d0;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.social-links a {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    color: white;
+    border: 1px solid #66806c;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    background: var(--gold);
+}
+
+.copyright {
+    border-top: 1px solid #46604d;
+    padding-top: 22px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+}
+
+@media(max-width: 768px) {
+
+    .navbar {
+        height: 75px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    }
+
+    .navbar nav.show {
+        display: flex;
+    }
+
+    .navbar nav a {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 60px 7%;
+    }
+
+    .contact-section {
+        padding: 70px 6%;
+    }
+
+    .contact-grid,
+    .location-section {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .section-heading h2,
+    .location-text h2 {
+        font-size: 34px;
+    }
+
+    .contact-form-box {
+        padding: 28px 20px;
+    }
+
+    .location-section {
+        padding: 70px 6%;
+    }
+}
+
+@media(max-width: 480px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .map-box {
+        height: 280px;
+    }
+}

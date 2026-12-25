@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | SUBMMIT NURSERY Qatar</title>
+  <link rel="stylesheet" href="product.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">🌿 SUBMMIT <span>NURSERY</span></a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="product.html" class="active">Products</a>
+    <a href="landscaping.html">Landscaping</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <a href="#products" class="shop-btn">Explore Products</a>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span>WELCOME TO SUBMMIT NURSERY</span>
+    <h1>Bring Nature <br>Into Your Space</h1>
+    <p>
+      Discover premium plants, beautiful trees and
+      professional landscaping products in Qatar.
+    </p>
+    <a href="#products" class="primary-btn">Explore Collection →</a>
+  </div>
+</section>
+
+<section class="products-section" id="products">
+
+  <div class="section-heading">
+    <span>OUR COLLECTION</span>
+    <h2>Explore Our Products</h2>
+    <p>Quality plants and garden essentials for every space.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-category="All">All Products</button>
+    <button class="filter" data-category="Indoor">Indoor Plants</button>
+    <button class="filter" data-category="Outdoor">Outdoor Plants</button>
+    <button class="filter" data-category="Trees">Trees</button>
+    <button class="filter" data-category="Flowers">Flowers</button>
+    <button class="filter" data-category="Supplies">Garden Supplies</button>
+  </div>
+
+  <div class="search-box">
+    <input type="search" id="search" placeholder="Search plants and products...">
+  </div>
+
+  <div class="product-grid" id="productGrid">
+
+    <article class="product-card" data-category="Indoor" data-name="Monstera Deliciosa">
+      <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=700" alt="Monstera plant">
+      <div class="product-info">
+        <span class="category">INDOOR PLANT</span>
+        <h3>Monstera Deliciosa</h3>
+        <p>Beautiful tropical foliage for modern interiors.</p>
+        <div class="product-bottom">
+          <strong>QAR 120</strong>
+          <button class="cart-btn" data-name="Monstera Deliciosa">Add to Cart +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Indoor" data-name="Snake Plant">
+      <img src="https://images.pexels.com/photos/4389961/pexels-photo-4389961.jpeg" alt="Snake plant">
+      <div class="product-info">
+        <span class="category">INDOOR PLANT</span>
+        <h3>Snake Plant</h3>
+        <p>Elegant and easy-care greenery for your home.</p>
+        <div class="product-bottom">
+          <strong>QAR 85</strong>
+          <button class="cart-btn" data-name="Snake Plant">Add to Cart +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Outdoor" data-name="Areca Palm">
+      <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=700" alt="Areca palm">
+      <div class="product-info">
+        <span class="category">OUTDOOR PLANT</span>
+        <h3>Areca Palm</h3>
+        <p>Fresh tropical beauty for outdoor spaces.</p>
+        <div class="product-bottom">
+          <strong>QAR 160</strong>
+          <button class="cart-btn" data-name="Areca Palm">Add to Cart +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Trees" data-name="Olive Tree">
+      <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=700" alt="Olive tree">
+      <div class="product-info">
+        <span class="category">TREES</span>
+        <h3>Olive Tree</h3>
+        <p>Classic ornamental tree for elegant gardens.</p>
+        <div class="product-bottom">
+          <strong>QAR 350</strong>
+          <button class="cart-btn" data-name="Olive Tree">Add to Cart +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Flowers" data-name="Bougainvillea">
+      <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700" alt="Flowering plants">
+      <div class="product-info">
+        <span class="category">FLOWERS</span>
+        <h3>Bougainvillea</h3>
+        <p>Colorful flowering plant for outdoor gardens.</p>
+        <div class="product-bottom">
+          <strong>QAR 95</strong>
+          <button class="cart-btn" data-name="Bougainvillea">Add to Cart +</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Supplies" data-name="Garden Pot">
+      <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=700" alt="Garden pots and plants">
+      <div class="product-info">
+        <span class="category">GARDEN SUPPLIES</span>
+        <h3>Decorative Garden Pot</h3>
+        <p>Stylish pots to complement your plants.</p>
+        <div class="product-bottom">
+          <strong>QAR 65</strong>
+          <button class="cart-btn" data-name="Garden Pot">Add to Cart +</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="empty-message" id="emptyMessage" hidden>No products found.</p>
+</section>
+
+<footer>
+  <h2>🌿 SUBMMIT NURSERY</h2>
+  <p>Growing Beautiful Spaces Across Qatar.</p>
+  <p>© 2026 SUBMMIT NURSERY. All Rights Reserved.</p>
+</footer>
+
+<script src="product.js"></script>
+</body>
+</html>
