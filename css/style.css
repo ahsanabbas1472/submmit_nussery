@@ -241,33 +241,33 @@ h1 em, h2 em {
     padding: 0 9px;
 }
 
-.hero-image {
-    position: relative;
-}
+ .hero-image { 
+     position: relative; 
+ } 
 
-.hero-image > img {
-    height: 465px;
-    border-radius: 4px;
-    object-fit: cover;
-}
+ .hero-image > img { 
+     height: 465px; 
+     border-radius: 4px; 
+     object-fit: cover; 
+ } 
 
-.image-caption {
-    background: white;
-    padding: 15px 20px;
-    position: absolute;
-    bottom: 20px;
-    left: -30px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    box-shadow: var(--shadow);
-    font-size: 11px;
-    color: var(--green);
-}
+.image-caption { 
+     background: white; 
+     padding: 15px 20px; 
+     position: absolute; 
+     bottom: 20px; 
+     left: -30px; 
+     display: flex; 
+     align-items: center; 
+     gap: 12px; */
+     box-shadow: var(--shadow); 
+     font-size: 11px; */
+     color: var(--green); 
+ } 
 
-.image-caption i {
-    font-size: 19px;
-}
+.image-caption i { 
+     font-size: 19px; 
+ } 
 
 .hero-number {
     position: absolute;
